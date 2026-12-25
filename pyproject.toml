@@ -1,0 +1,22 @@
+[project]
+name = "social-meter-uas"
+version = "0.2.0"
+description = "Social Meter: Mengungkap Kecenderungan Introvert dan Ekstrovert dari Pola Interaksi Menggunakan Random Forest dan Gradient Boosting"
+authors = [
+    {name = "Muhammad Alim Fakhir", email = "202510370110225@umm.ac.id"},
+]
+dependencies = [
+    "streamlit>=1.35.0",
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "scikit-learn>=1.3.0",
+    "matplotlib>=3.7.0",
+    "joblib>=1.3.0",
+]
+requires-python = ">=3.10"
+readme = "README.md"
+license = {text = "MIT"}
+
+[build-system]
+requires = ["pdm-backend"]
+build-backend = "pdm.backend"

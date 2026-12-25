@@ -87,9 +87,8 @@ Evaluasi dilakukan pada *test set* (20% = **4.000 data**) dengan pembagian *stra
 
 ## e. Tautan Demo Langsung
 
-- **Streamlit Community Cloud: https:** //social-meter-uas-c7nozvf5rpadgckn2jx96d.streamlit.app/
-- **Repositori GitHub:** *(Tempelkan URL repositori GitHub di sini)*
-
+- **Streamlit Community Cloud:** [https://social-meter-uas-c7nozvf5rpadgckn2jx96d.streamlit.app/](https://social-meter-uas-c7nozvf5rpadgckn2jx96d.streamlit.app/)
+- **Repositori GitHub:** [https://github.com/alimfakhir/social-meter-uas.git)](https://github.com/alimfakhir/social-meter-uas.git)
 ---
 
 ## Lisensi

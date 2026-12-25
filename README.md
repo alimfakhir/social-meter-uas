@@ -1,40 +1,18 @@
-# Social Meter: Analisis Kecenderungan Introvert & Ekstrovert
+## Detail Metodologi & Rekayasa Fitur
+- **Augmentasi Data:** Dilakukan *bootstrap sampling* dan *Gaussian jitter* untuk memperluas data dari skala awal ke `20.000 baris × 13 kolom` agar distribusi kelas lebih stabil saat pelatihan.
+- **Catatan Fitur Tambahan:** Mencakup fitur turunan/tambahan di luar kolom dasar (termasuk 4 fitur baru sesuai eksperimen modul) dan diproses konsisten lewat modul di `utils/`.
+- **Alasan Pemilihan Model:** **Random Forest Classifier** (stabil terhadap *noise* dan varians lewat *bagging*) dan **Gradient Boosting Classifier** (mengoreksi *residual error* secara bertahap, unggul tipis di *accuracy* & *F1-score* pada *test set* `4.000` baris).
 
-Aplikasi web interaktif berbasis **Streamlit** untuk membandingkan performa **Random Forest Classifier** dan **Gradient Boosting Classifier** pada data perilaku sosial tabular (UAS Machine Learning — Informatika UMM).
+## Panduan Membaca Hasil Evaluasi
+- **Accuracy & F1-Score:** Menggambarkan keseimbangan ketepatan klasifikasi keseluruhan serta kompromi *precision* dan *recall*.
+- **ROC-AUC:** Mengukur kemampuan pemisahan kelas di berbagai *threshold* (keduanya berada di kisaran `0.985–0.986`).
+- **Confusion Matrix:** Cek artefak di `results/` untuk memastikan tidak ada bias berlebih pada salah satu kelas sebelum presentasi ke asisten.
 
-## Identitas Proyek
-- **Penyusun:** Muhammad Alim Fakhir (NIM: `202510370110225`)
-- **Tema & Tipe Data:** Education — Tabular Data
-- **Model Utama:** Random Forest Classifier & Gradient Boosting Classifier (`scikit-learn`)
-- **Repositori GitHub:** `https://github.com/alimfakhir/social-meter-uas`
+## Troubleshooting Singkat
+- **`pdm` tidak dikenali:** Gunakan `python -m venv .venv`, aktifkan `.venv`, lalu `pip install -r requirements.txt`.
+- **Gagal `git push` (HTTP 400 / Auth failed):** Pastikan URL *remote* tidak memakai `<username>`, gunakan *Personal Access Token* atau kredensial akun yang memiliki akses ke `alimfakhir/social-meter-uas`.
+- **Streamlit Cloud gagal *build*:** Cek `requirements.txt` sudah menyertakan `streamlit`, `scikit-learn`, `pandas`, `numpy`, dan dependensi pemuatan model di `models/`.
 
-## Tautan Demo Langsung
-- **Streamlit Community Cloud:** *(isi dengan URL live demo setelah deploy selesai)*
-- **Aplikasi Lokal (Default):** `http://localhost:8501`
-
-## Dataset & Augmentasi
-- **Sumber Awal:** *Extrovert vs Introvert Behavior Data* (Kaggle)
-- **Dimensi Akhir:** `20.000 baris × 13 kolom` (hasil augmentasi *bootstrap* / *Gaussian jitter* serta rekayasa fitur tambahan)
-- **Pembagian Data Evaluasi:** *Test set* `4.000` baris
-
-## Ringkasan Evaluasi Model
-| Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| Random Forest | 0.9390 | 0.9505 | 0.9292 | 0.9397 | 0.9862 |
-| Gradient Boosting | 0.9403 | 0.9529 | 0.9292 | 0.9409 | 0.9850 |
-
-## Struktur Proyek
-```text
-social-meter-uas-v2/
-├── .streamlit/          # Konfigurasi tema & tampilan Streamlit
-├── assets/              # Aset visual pendukung
-├── data/                # Dataset tabular & artefak data
-├── models/              # Model tersimpan (.joblib / artefak training)
-├── notebooks/           # Eksperimen & catatan analisis
-├── results/             # Metrik, grafik, dan confusion matrix
-├── utils/               # Modul utilitas preprocessing & helper
-├── app.py               # Entry point aplikasi Streamlit
-├── train_models.py      # Skrip pelatihan & evaluasi ulang model
-├── pyproject.toml       # Metadata proyek & konfigurasi PDM
-├── requirements.txt     # Daftar dependensi Python
-└── README.md
+## Batasan & Catatan Etika
+- Hasil prediksi bersifat **indikasi pola perilaku** pada data tabular, bukan asesmen psikologis klinis atau diagnosis kepribadian resmi.
+- Dataset augmentasi sintetis membantu eksperimen model, namun tetap perlu divalidasi ulang jika diterapkan pada populasi nyata yang berbeda.
